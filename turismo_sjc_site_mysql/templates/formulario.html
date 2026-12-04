@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cadastro - Turismo SJC</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="cabecalho">
+    <a class="marca" href="{{ url_for('index') }}">Turismo - São José dos Campos</a>
+    <nav>
+      <a href="{{ url_for('index') }}">Início</a>
+      <a href="{{ url_for('formulario') }}">Cadastre-se</a>
+      <a href="{{ url_for('lista') }}">Cadastros</a>
+    </nav>
+  </header>
+
+  <main class="pagina-form">
+    <section class="cartao">
+      <div class="aviao">✈️</div>
+      <h1>Planeje sua viagem</h1>
+      <p>Deixe seu contato para receber novidades sobre turismo em SJC.</p>
+
+      {% with mensagens = get_flashed_messages(with_categories=true) %}
+        {% for categoria, mensagem in mensagens %}
+          <div class="mensagem {{ categoria }}">{{ mensagem }}</div>
+        {% endfor %}
+      {% endwith %}
+
+      <form method="POST" action="{{ url_for('formulario') }}">
+        <label for="nome">Nome</label>
+        <input type="text" id="nome" name="nome" placeholder="Seu nome" required>
+
+        <label for="email">E-mail</label>
+        <input type="email" id="email" name="email" placeholder="seuemail@exemplo.com" required>
+
+        <button class="botao largura-total" type="submit">Cadastrar</button>
+      </form>
+    </section>
+  </main>
+  <footer>Projeto de Turismo - São José dos Campos</footer>
+</body>
+</html>

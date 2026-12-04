@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Turismo - São José dos Campos</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="cabecalho">
+    <a class="marca" href="{{ url_for('index') }}">Turismo - São José dos Campos</a>
+    <nav>
+      <a href="{{ url_for('index') }}">Início</a>
+      <a href="{{ url_for('formulario') }}">Cadastre-se</a>
+      <a href="{{ url_for('lista') }}">Cadastros</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="banner">
+      <div>
+        <span class="etiqueta">Descubra SJC</span>
+        <h1>Explore São José dos Campos</h1>
+        <p>Conheça parques, áreas verdes e lugares especiais da cidade.</p>
+        <a class="botao" href="{{ url_for('formulario') }}">Quero receber novidades</a>
+      </div>
+    </section>
+
+    <section class="conteudo">
+      <div class="texto">
+        <h2>Turismo em São José dos Campos</h2>
+        <p>São José dos Campos está localizada no Vale do Paraíba, no interior do estado de São Paulo. A cidade reúne espaços de lazer, cultura e contato com a natureza, oferecendo opções para moradores e visitantes.</p>
+      </div>
+      <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1000&q=80" alt="Paisagem natural">
+    </section>
+
+    <section class="conteudo destaque">
+      <h2>Planeje sua próxima visita</h2>
+      <p>Cadastre seu nome e e-mail para demonstrar interesse em receber informações sobre passeios e pontos turísticos.</p>
+      <a class="botao" href="{{ url_for('formulario') }}">Fazer cadastro</a>
+    </section>
+  </main>
+
+  <footer>Projeto de Turismo - São José dos Campos</footer>
+</body>
+</html>

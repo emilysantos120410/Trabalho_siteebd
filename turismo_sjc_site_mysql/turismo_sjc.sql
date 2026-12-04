@@ -1,0 +1,13 @@
+CREATE DATABASE IF NOT EXISTS turismo_sjc
+  CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+USE turismo_sjc;
+
+CREATE TABLE IF NOT EXISTS interessados (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(150) NOT NULL,
+    email VARCHAR(190) NOT NULL,
+    data_cadastro TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+SELECT * FROM interessados ORDER BY id DESC;
